@@ -1,0 +1,5 @@
+MYSQL_HOST = "localhost"
+MYSQL_USER = "root"
+MYSQL_PASSWORD = "ReshuVishu@2003"
+MYSQL_DATABASE = "ewaste_dbb"
+SECRET_KEY = "ewaste_secret"

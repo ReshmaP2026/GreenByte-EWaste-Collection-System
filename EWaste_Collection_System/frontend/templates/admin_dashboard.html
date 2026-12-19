@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | GreenByte</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/global.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+</head>
+
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark navbar-custom" style="background: rgba(33, 37, 41, 0.95) !important;">
+        <div class="container">
+            <a class="navbar-brand" href="/admin_dashboard">
+                ♻️ GreenByte Admin Console
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto gap-2 align-items-center">
+                    <li class="nav-item">
+                        <span class="nav-link text-white-50 small me-2">Session: {{ session['admin'] }}</span>
+                    </li>
+                    <li class="nav-item">
+                        <a href="/logout" class="btn btn-custom-danger btn-sm">Logout</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Flash Messages -->
+    {% with messages = get_flashed_messages() %}
+      {% if messages %}
+        <div class="alert-container">
+          {% for message in messages %}
+            <div class="alert alert-custom alert-dismissible fade show" role="alert">
+              <span>🔔</span> {{ message }}
+              <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+
+    <!-- Main Content -->
+    <div class="main-content container dashboard-container fade-in">
+        <div class="welcome-banner" style="background: linear-gradient(135deg, #212529 0%, #343a40 100%);">
+            <h2 class="welcome-title text-danger">Administrative Console</h2>
+            <p class="welcome-desc mb-0">System administration, pickup request verification, and points distribution.</p>
+        </div>
+
+        <!-- Metric Cards -->
+        <h3 class="text-dark fw-bold mb-4">System Metrics Overview</h3>
+        <div class="row g-4 mb-5">
+            <div class="col-md-3 col-sm-6">
+                <div class="stats-card">
+                    <div class="stats-info">
+                        <h3>{{ total_users }}</h3>
+                        <p>Total Customers</p>
+                    </div>
+                    <div class="stats-icon">👥</div>
+                </div>
+            </div>
+            
+            <div class="col-md-3 col-sm-6">
+                <div class="stats-card">
+                    <div class="stats-info">
+                        <h3>{{ total_requests }}</h3>
+                        <p>Total Pickups</p>
+                    </div>
+                    <div class="stats-icon" style="background: rgba(33, 150, 243, 0.1); color: #2196f3;">🚛</div>
+                </div>
+            </div>
+
+            <div class="col-md-3 col-sm-6">
+                <div class="stats-card">
+                    <div class="stats-info">
+                        <h3>{{ status_data['Pending'] if status_data and 'Pending' in status_data else 0 }}</h3>
+                        <p>Pending Reviews</p>
+                    </div>
+                    <div class="stats-icon" style="background: rgba(255, 152, 0, 0.1); color: #ff9800;">⏳</div>
+                </div>
+            </div>
+
+            <div class="col-md-3 col-sm-6">
+                <div class="stats-card">
+                    <div class="stats-info">
+                        <h3>{{ status_data['Completed'] if status_data and 'Completed' in status_data else 0 }}</h3>
+                        <p>Completed Collections</p>
+                    </div>
+                    <div class="stats-icon" style="background: rgba(76, 175, 80, 0.1); color: #4caf50;">✅</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Management Modules Quick Links -->
+        <div class="row g-4 mb-5 align-items-center">
+            <div class="col-lg-4 text-center">
+                <img src="{{ url_for('static', filename='images/admin.png') }}" class="img-fluid rounded-4 shadow-sm" style="max-height: 160px;" alt="Admin">
+                <div class="mt-4 gap-2 d-flex justify-content-center">
+                    <a href="/view_users" class="btn btn-custom-secondary">👥 View Directory</a>
+                    <a href="/view_requests" class="btn btn-custom-primary">🚛 View Pickups</a>
+                </div>
+            </div>
+            
+            <!-- Dynamic Charts -->
+            <div class="col-lg-8">
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <div class="chart-container-custom">
+                            <h5 class="fw-bold text-success mb-3">Request Status Breakdown</h5>
+                            <div style="position: relative; height: 260px;">
+                                <canvas id="statusChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="chart-container-custom">
+                            <h5 class="fw-bold text-success mb-3">E-Waste Categories</h5>
+                            <div style="position: relative; height: 260px;">
+                                <canvas id="wasteChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer style="background: #212529;">
+        <div class="container text-center">
+            <p>© 2026 <strong>GreenByte</strong>. Administrative Console.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        // Data injected from Flask for the admin analytics charts
+        window.statusChartData = {{ status_data|tojson }};
+        window.wasteChartData = {{ waste_data|tojson }};
+    </script>
+    <script src="{{ url_for('static', filename='js/global.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+</body>
+</html>

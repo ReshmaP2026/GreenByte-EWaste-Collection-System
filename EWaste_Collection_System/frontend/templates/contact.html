@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us | GreenByte</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/global.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/home.css') }}">
+</head>
+
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark navbar-custom">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                ♻️ GreenByte
+            </a>
+            <div class="ms-auto">
+                <a href="/" class="btn btn-outline-light btn-sm">Home</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="main-content container mt-5 fade-in">
+        <div class="contact-container mb-5">
+            <div class="contact-card text-center">
+                <h2 class="text-success fw-bold mb-4">Get In Touch</h2>
+                
+                <img src="{{ url_for('static', filename='images/contact.jpg') }}" class="img-fluid rounded-4 mb-4 shadow-sm" style="max-height: 320px; object-fit: cover;" alt="Contact Us">
+                
+                <div class="row text-start mt-3">
+                    <div class="col-md-4">
+                        <div class="contact-item">
+                            <span class="contact-icon">📧</span>
+                            <div>
+                                <h6 class="fw-bold mb-0 text-success">Email</h6>
+                                <small class="text-muted">support@ewaste.com</small>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="contact-item">
+                            <span class="contact-icon">📞</span>
+                            <div>
+                                <h6 class="fw-bold mb-0 text-success">Phone</h6>
+                                <small class="text-muted">+91 9876543210</small>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="contact-item">
+                            <span class="contact-icon">📍</span>
+                            <div>
+                                <h6 class="fw-bold mb-0 text-success">Address</h6>
+                                <small class="text-muted">Bangalore, Karnataka</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-4">
+                    <a href="/" class="btn-custom-primary">Back to Home</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container text-center">
+            <p>© 2026 <strong>GreenByte</strong>. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="{{ url_for('static', filename='js/global.js') }}"></script>
+</body>
+</html>

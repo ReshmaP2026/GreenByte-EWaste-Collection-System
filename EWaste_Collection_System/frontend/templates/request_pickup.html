@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Request Pickup | GreenByte</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/global.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/pickup.css') }}">
+</head>
+
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark navbar-custom">
+        <div class="container">
+            <a class="navbar-brand" href="/dashboard">
+                ♻️ GreenByte
+            </a>
+            <div class="ms-auto">
+                <a href="/dashboard" class="btn btn-outline-light btn-sm">Dashboard</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="main-content container mt-5 fade-in">
+        <div class="pickup-form-card mb-5">
+            <h2 class="text-center text-success fw-bold mb-4">Request Doorstep Pickup</h2>
+            
+            <div class="text-center mb-4">
+                <img src="{{ url_for('static', filename='images/pickup.png') }}" class="img-fluid" style="max-height: 120px;" alt="Pickup Scheduled">
+            </div>
+
+            <form action="/save_pickup" method="POST">
+                <div class="mb-3">
+                    <label class="form-label-custom">Waste Category</label>
+                    <select name="waste" class="form-select form-control" style="border-radius: 12px; padding: 12px 18px;" required>
+                        <option>Mobile Phone</option>
+                        <option>Laptop</option>
+                        <option>Computer</option>
+                        <option>Battery</option>
+                        <option>Television</option>
+                        <option>Printer</option>
+                        <option>Other</option>
+                    </select>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label-custom">Quantity / Count</label>
+                    <input type="text" name="quantity" class="form-control" style="border-radius: 12px; padding: 12px 18px;" placeholder="e.g. 2 phones, 1 laptop" required>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label-custom">Preferred Pickup Date</label>
+                    <input type="date" name="date" class="form-control" style="border-radius: 12px; padding: 12px 18px;" required>
+                    <small class="text-muted">Select a weekday or weekend date for doorstep collection.</small>
+                </div>
+
+                <div class="mb-4">
+                    <label class="form-label-custom">Address</label>
+                    <textarea name="address" class="form-control" rows="4" style="border-radius: 12px; padding: 12px 18px;" placeholder="Provide your full address details for pickup." required></textarea>
+                </div>
+
+                <button type="submit" class="btn-custom-primary w-100">Submit Pickup Request</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container text-center">
+            <p>© 2026 <strong>GreenByte</strong>. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="{{ url_for('static', filename='js/global.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/pickup.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Rewards | GreenByte</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/global.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+</head>
+
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark navbar-custom">
+        <div class="container">
+            <a class="navbar-brand" href="/dashboard">
+                ♻️ GreenByte Rewards
+            </a>
+            <div class="ms-auto">
+                <a href="/dashboard" class="btn btn-outline-light btn-sm">Dashboard</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="main-content container mt-5 fade-in">
+        <div class="card-custom text-center p-5 mb-5" style="max-width: 600px; margin: 0 auto;">
+            <h2 class="text-success fw-bold">Eco Reward Balance</h2>
+            <p class="text-muted">Earn points with every collection completed and make a difference.</p>
+            
+            <img src="{{ url_for('static', filename='images/rewards.png') }}" class="img-fluid mb-2" style="max-height: 120px;" alt="Eco Points">
+
+            <div class="reward-circle-container">
+                {% if reward %}
+                    <span class="reward-points">{{ reward[2] }}</span>
+                {% else %}
+                    <span class="reward-points">0</span>
+                {% endif %}
+                <span class="reward-label">Eco Points</span>
+            </div>
+
+            <p class="text-muted small mt-2">
+                Every doorstep pickup gives you <strong>10 points</strong>. Keep recycling!
+            </p>
+
+            <div class="mt-4">
+                <a href="/dashboard" class="btn-custom-primary">Back to Dashboard</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container text-center">
+            <p>© 2026 <strong>GreenByte</strong>. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="{{ url_for('static', filename='js/global.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+</body>
+</html>
