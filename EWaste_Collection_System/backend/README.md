@@ -1,63 +1,89 @@
-# GreenByte
+# 🌱 GreenByte – E-Waste Collection Management System
 
-### E-Waste Collection Management System
-**Tagline:** Smart Recycling Starts Here
+## About the Project
 
-## Developed By
-Reshma P
+GreenByte is an E-Waste Collection Management System designed to make electronic waste disposal easier, safer, and more environmentally friendly.
 
-## Technology Used
+The platform helps users register, request e-waste pickups, track collection requests, and manage their activities. It also provides an admin dashboard to manage users and collection requests.
 
-Frontend
-- HTML
-- CSS
-- JavaScript
-- Bootstrap
+## 🛠️ Technologies Used
 
-Backend
-- Python Flask
+- **Frontend:** HTML, CSS, JavaScript
+- **Backend:** Python (Flask)
+- **Database:** MySQL
 
-Database
-- MySQL
+## ✨ Key Features
 
-IDE
-- Visual Studio Code
+- User Registration and Login
+- User Dashboard
+- E-Waste Pickup Requests
+- Pickup Request Tracking
+- User Profile Management
+- Rewards Section
+- Admin Login and Dashboard
+- User Management
+- Collection Request Management
+- About, Contact and FAQ Pages
 
-## Database
+## 📁 Project Structure
 
-Database Name
-ewaste_dbb
+```text
+EWaste_Collection_System/
+│
+├── backend/
+│   ├── app.py
+│   ├── config.py
+│   ├── database.py
+│   └── requirements.txt
+│
+├── frontend/
+│   ├── static/
+│   │   ├── css/
+│   │   ├── js/
+│   │   └── images/
+│   │
+│   └── templates/
+│
+├── database/
+│   └── ewaste_dbb.sql
+│
+└── README.md
+```
 
-Username
-root
+## ⚙️ Installation and Setup
 
-Password
-ReshuVishu@2003
+1. Clone this repository:
 
-## Run Project
+```bash
+git clone https://github.com/ReshmaP2026/GreenByte-EWaste-Collection-System.git
+```
 
-pip install -r requirements.txt
+2. Open the project folder:
 
-python app.py
+```bash
+cd GreenByte-EWaste-Collection-System/EWaste_Collection_System
+```
 
-Open Browser
+3. Install Python dependencies:
 
-http://127.0.0.1:5000
+```bash
+pip install -r backend/requirements.txt
+```
 
-## Admin Login
+4. Set up the MySQL database using the SQL file inside the `database` folder.
 
-Username : admin
+5. Configure your database connection settings.
 
-Password : admin123
+6. Run the Flask application using the appropriate command from the backend configuration.
 
-## Features
+## 🎯 Project Objective
 
-- User Registration
-- Login
-- Pickup Request
-- Track Pickup
-- Rewards
-- Admin Dashboard
-- View Users
-- View Requests
-- Approve / Reject / Complete Requests
+To encourage responsible electronic waste disposal through a digital platform that connects users with e-waste collection services.
+
+## 👩‍💻 Developed By
+
+**Reshma P*
+
+## 🌍 Environmental Impact
+
+GreenByte promotes responsible recycling, reduces electronic waste pollution, and supports a cleaner and greener environment.
